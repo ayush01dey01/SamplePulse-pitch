@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamplePulse — Predictive Micro-Sampling Platform for Quick Commerce &amp; D2C Brands</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <input type="checkbox" id="nav-toggle" class="sr-only" aria-label="Toggle navigation menu" />
+  <input type="checkbox" id="pilot-modal" class="sr-only" aria-label="Partner pilot modal" />
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="SamplePulse Home">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span class="brand-name">Sample<span>Pulse</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#market">Market (TAM/SAM/SOM)</a>
+        <a href="#moat">Why SamplePulse</a>
+        <a href="#economics">Revenue &amp; Canvas</a>
+      </nav>
+
+      <div class="header-actions">
+        <label for="pilot-modal" class="btn btn-primary btn-sm">Request Pilot</label>
+        <label for="nav-toggle" class="hamburger-btn" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pure-CSS Mobile Drawer -->
+  <aside class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-top">
+      <span class="brand-name">Sample<span>Pulse</span></span>
+      <label for="nav-toggle" class="close-drawer" aria-label="Close menu">&times;</label>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#problem">The Dual Bottleneck &amp; Data</a>
+      <a href="#solution">Contextual Sampling &amp; Simulator</a>
+      <a href="#market">Market Opportunity</a>
+      <a href="#moat">Competitors &amp; Defensibility</a>
+      <a href="#economics">Revenue Model &amp; Lean Canvas</a>
+      <label for="pilot-modal" class="btn btn-primary btn-block">Request Pilot Access</label>
+    </nav>
+  </aside>
+  <label for="nav-toggle" class="drawer-backdrop" aria-hidden="true"></label>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section bg-dark-mesh">
+      <div class="hero-bg-photo" style="background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80');" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge">Business Model Pitch &bull; B2B Retail &amp; Sampling Middleware</span>
+          <h1 class="hero-title">Predictive Micro-Sampling for <span>Quick Commerce</span> &amp; D2C Brands</h1>
+          <p class="hero-lead">
+            Unlocking high-margin monetization for Q-Commerce dark stores and low-CAC physical trial for emerging D2C startups—using real-time basket intent, zero-SLA scan-gun prompts, and QR-tracked re-orders.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#simulator" class="btn btn-primary">Try Live Cart Simulator</a>
+            <a href="#economics" class="btn btn-ghost">Explore Revenue &amp; Canvas</a>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="stat-tile">
+              <strong>₹45,000 Cr</strong>
+              <span>Total Addressable Market</span>
+            </div>
+            <div class="stat-tile">
+              <strong>+222%</strong>
+              <span>Digital Ad CAC Rise (3.5x)</span>
+            </div>
+            <div class="stat-tile">
+              <strong>0 Sec</strong>
+              <span>Added to Packing SLA</span>
+            </div>
+            <div class="stat-tile">
+              <strong>4x</strong>
+              <span>Peak-Intent Trial Lift</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-deck-card" aria-label="Pitch Deck Snapshot">
+          <div class="deck-card-header">
+            <span class="status-dot"></span>
+            <span>SamplePulse Pitch Architecture</span>
+          </div>
+          <p class="deck-card-sub">
+            Bridging 10-minute dark-store fulfillment networks (Zepto, Blinkit, Swiggy Instamart) with high-intent F&amp;B, personal care, home &amp; beverage brands.
+          </p>
+          <ul class="deck-checklist">
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <div>
+                <strong>Contextual Basket Matching</strong>
+                <small>Detects recipe &amp; routine cart signals in real time</small>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <div>
+                <strong>60-Second Dark Store SLA</strong>
+                <small>Pre-kitted micro-bins &amp; picker scan-gun triggers</small>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon">&#10003;</span>
+              <div>
+                <strong>Closed-Loop QR Attribution</strong>
+                <small>Instant discount codes link trial to digital re-orders</small>
+              </div>
+            </li>
+          </ul>
+          <label for="pilot-modal" class="btn btn-secondary btn-block">Partner With SamplePulse</label>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Slide 3 & 4: Dual Bottleneck + Target Customers -->
+    <section id="problem" class="section section-light">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Specific Problem Addressed</span>
+          <h2>The Dual Bottleneck in Quick Commerce &amp; D2C Growth</h2>
+          <p>Both sides of the ecosystem face structural unit-economics pressure that standard digital ads and blanket sampling cannot solve.</p>
+        </div>
+
+        <div class="two-col-cards">
+          <article class="card card-elevated bottleneck-card">
+            <div class="card-top-accent accent-amber"></div>
+            <span class="card-tag tag-amber">Q-Commerce Platforms</span>
+            <h3>Fixed Delivery Costs &amp; Margin Caps</h3>
+            <p>
+              Quick Commerce apps like <strong>Zepto</strong> face strict structural profitability caps. Delivery costs are fixed, and increasing average order value (AOV) by <strong>₹200</strong> is operationally unachievable with current order volume profiles.
+            </p>
+            <div class="mini-metric-box">
+              <span>Fulfillment Cost / Order</span>
+              <strong>₹45 – ₹60</strong>
+            </div>
+          </article>
+
+          <article class="card card-elevated bottleneck-card">
+            <div class="card-top-accent accent-rose"></div>
+            <span class="card-tag tag-rose">D2C Startups</span>
+            <h3>Skyrocketing CAC &amp; Unattributed Sampling</h3>
+            <p>
+              Emerging brands face skyrocketing Customer Acquisition Costs (CAC) on digital channels (<strong>Meta / Google</strong>), while traditional sampling burns cash without targeted attribution or guaranteed delivery.
+            </p>
+            <div class="mini-metric-box">
+              <span>Seed D2C Failure Rate</span>
+              <strong>Over 85%</strong>
+            </div>
+          </article>
+        </div>
+
+        <!-- Target Users & Customers -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>Target Users &amp; Customers</h3>
+            <p>Built for two complementary B2B customer segments across India's fast-moving retail stack.</p>
+          </div>
+
+          <div class="two-col-cards">
+            <article class="card segment-card">
+              <div class="segment-bg" style="background-image: url('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&q=80');" aria-hidden="true"></div>
+              <div class="segment-body">
+                <span class="segment-num">01</span>
+                <h4>Q-Commerce Platforms</h4>
+                <p class="segment-meta"><strong>Entities:</strong> Zepto, Blinkit, Swiggy Instamart.</p>
+                <p>
+                  <strong>Key Need:</strong> High-margin adtech &amp; sampling monetization layers that boost revenue per order without increasing dark-store picking times or warehouse footprints.
+                </p>
+              </div>
+            </article>
+
+            <article class="card segment-card">
+              <div class="segment-bg" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80');" aria-hidden="true"></div>
+              <div class="segment-body">
+                <span class="segment-num">02</span>
+                <h4>Emerging D2C Startups</h4>
+                <p class="segment-meta"><strong>Entities:</strong> Gourmet food, personal care, home &amp; beverage brands.</p>
+                <p>
+                  <strong>Key Need:</strong> Direct physical placement into hands of high-intent buyers at the exact moment of need, cutting CAC by over <strong>50%</strong> compared to digital ads.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 & 6: Significance + Data Breakdown -->
+    <section class="section section-dark bg-dark-mesh">
+      <div class="hero-bg-photo hero-bg-subtle" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=80');" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <span class="eyebrow eyebrow-cyan">Significance &amp; Data Breakdown</span>
+          <h2>A Make-or-Break Economic Barrier</h2>
+          <p>Rising costs and falling attention: digital acquisition economics are shifting rapidly across global markets.</p>
+        </div>
+
+        <div class="significance-grid">
+          <div class="card dark-glass-card">
+            <span class="mini-label">D2C Crisis</span>
+            <h3>Unsustainable Ad Spend</h3>
+            <p>
+              Over <strong>85%</strong> of seed-funded D2C brands fail due to unsustainable digital ad spending, where customer acquisition costs frequently exceed initial order gross margins.
+            </p>
+          </div>
+
+          <div class="card dark-glass-card">
+            <span class="mini-label">Q-Commerce Urgency</span>
+            <h3>Net Unit Profitability Math</h3>
+            <p>
+              Delivery networks incur <strong>₹45–60</strong> fulfillment costs per order. Without high-margin adtech &amp; sampling revenue fees, reaching net unit profitability remains mathematically impossible.
+            </p>
+          </div>
+
+          <div class="card dark-glass-card highlight-stat-box">
+            <span class="mini-label">Significance of the Problem</span>
+            <div class="big-stat-number">3.5x</div>
+            <p>Digital CAC Inflation (3 Yrs)</p>
+          </div>
+        </div>
+
+        <!-- Graph 1 & Graph 2 Visual Breakdown -->
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-top">
+              <div>
+                <span class="chart-kicker">Graph 1: Digital Ad CAC (2018–2026)</span>
+                <h3>+222% Increase in Customer Acquisition Cost</h3>
+              </div>
+              <span class="badge-alert">Severe Inflation</span>
+            </div>
+
+            <div class="css-line-chart" role="img" aria-label="Digital Ad CAC rising from 2018 to 2026 showing a 222 percent increase">
+              <div class="chart-bars">
+                <div class="bar-col" style="--h: 24%;">
+                  <span class="bar-val">1.0x</span>
+                  <div class="bar-fill bar-rose"></div>
+                  <span class="bar-year">2018</span>
+                </div>
+                <div class="bar-col" style="--h: 36%;">
+                  <span class="bar-val">1.4x</span>
+                  <div class="bar-fill bar-rose"></div>
+                  <span class="bar-year">2020</span>
+                </div>
+                <div class="bar-col" style="--h: 58%;">
+                  <span class="bar-val">2.1x</span>
+                  <div class="bar-fill bar-rose"></div>
+                  <span class="bar-year">2022</span>
+                </div>
+                <div class="bar-col" style="--h: 78%;">
+                  <span class="bar-val">2.8x</span>
+                  <div class="bar-fill bar-rose"></div>
+                  <span class="bar-year">2024</span>
+                </div>
+                <div class="bar-col" style="--h: 100%;">
+                  <span class="bar-val">+222%</span>
+                  <div class="bar-fill bar-rose-peak"></div>
+                  <span class="bar-year">2026</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="chart-bullets">
+              <li>Driven by strict privacy changes &amp; saturated bidding markets</li>
+              <li>Average display CTRs have dropped below <strong>0.9%</strong></li>
+              <li>Exposure: <strong>6,000 to 10,000 ads</strong> per user every single day</li>
+              <li>Triggers instant skipping behavior &amp; banner blindness</li>
+            </ul>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-top">
+              <div>
+                <span class="chart-kicker">Graph 2: Shrinking Gen Z Attention</span>
+                <h3>8.25s Avg. Gen Z Visual Attention Span</h3>
+              </div>
+              <span class="badge-warn">Extreme Fatigue</span>
+            </div>
+
+            <div class="attention-comparison">
+              <div class="attention-row">
+                <div class="attention-meta">
+                  <span>Year 2000 Baseline</span>
+                  <strong>12.0s</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-muted" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="attention-row">
+                <div class="attention-meta">
+                  <span>Gen Z Average (vs 12s in 2000)</span>
+                  <strong>8.25s</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-amber" style="width: 68.75%;"></div>
+                </div>
+              </div>
+
+              <div class="attention-row">
+                <div class="attention-meta">
+                  <span>Average Display Ad CTR</span>
+                  <strong>&lt; 0.9%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-rose" style="width: 18%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fatigue-callout">
+              <strong>Physical Unboxing Advantage:</strong> When a buyer already has ingredients or essentials in their cart, a real physical sample in the delivery bag bypasses screen fatigue at peak usage intent.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 & 8: Proposed Solution + Pure-CSS Interactive Cart Simulator + Key Innovations -->
+    <section id="solution" class="section section-light">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Proposed Solution Overview</span>
+          <h2>Algorithmic Contextual Sampling</h2>
+          <p>
+            SamplePulse serves as an intelligent B2B middleware platform that connects D2C brands to Q-Commerce dark stores. Our predictive engine analyses cart contents in real time and dynamically triggers a targeted sample insertion prompt to the packer scan gun.
+          </p>
+        </div>
+
+        <div class="solution-banner">
+          <div class="solution-banner-img" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1400&q=80');" aria-hidden="true"></div>
+          <div class="solution-banner-copy">
+            <span class="pill-badge pill-soft">Real-Time Middleware</span>
+            <h3>From Basket Recipe Intent to Doorstep Trial</h3>
+            <p>
+              For example, when a cart contains <strong>flour + cocoa + eggs</strong> (baking intent), SamplePulse triggers a targeted <strong>cake sprinkles sample</strong> prompt to the packer scan gun. Brands get targeted physical trial, while Q-Commerce platforms earn a high-margin insertion fee per sample bag.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pure-CSS Interactive Cart Intent Simulator (Zero JS) -->
+        <div id="simulator" class="simulator-box">
+          <input type="radio" name="cart-scenario" id="scen-baking" class="sr-only" checked />
+          <input type="radio" name="cart-scenario" id="scen-wellness" class="sr-only" />
+          <input type="radio" name="cart-scenario" id="scen-homecare" class="sr-only" />
+
+          <div class="simulator-top">
+            <div>
+              <span class="eyebrow">Interactive Pure-CSS Middleware Demo</span>
+              <h3>Live Cart Intent &amp; Picker Scan-Gun Trigger</h3>
+              <p>Select a live quick-commerce shopping basket below to inspect how SamplePulse matches intent without slowing dark-store packing.</p>
+            </div>
+            <div class="scenario-tabs" role="tablist" aria-label="Cart Intent Scenarios">
+              <label for="scen-baking" class="tab-btn tab-baking">
+                <span>Cart A</span>
+                <strong>Baking Intent</strong>
+              </label>
+              <label for="scen-wellness" class="tab-btn tab-wellness">
+                <span>Cart B</span>
+                <strong>Morning Routine</strong>
+              </label>
+              <label for="scen-homecare" class="tab-btn tab-homecare">
+                <span>Cart C</span>
+                <strong>Home Care</strong>
+              </label>
+            </div>
+          </div>
+
+          <!-- Scenario 1: Baking -->
+          <div class="sim-panel panel-baking">
+            <div class="sim-col">
+              <span class="sim-step-label">1. Live Q-Commerce Cart</span>
+              <h4>Flour + Cocoa + Eggs</h4>
+              <ul class="cart-items-list">
+                <li><span>Whole Wheat Flour (1 kg)</span><span>In Basket</span></li>
+                <li><span>Unsweetened Cocoa Powder</span><span>In Basket</span></li>
+                <li><span>Farm Fresh Eggs (6 pack)</span><span>In Basket</span></li>
+              </ul>
+              <div class="intent-chip">Detected Intent: <strong>Home Baking Session</strong></div>
+            </div>
+
+            <div class="sim-col sim-hud">
+              <span class="sim-step-label sim-step-cyan">2. Packer Scan-Gun Trigger</span>
+              <div class="hud-screen">
+                <div class="hud-row"><span>SLA Impact</span><strong class="text-emerald">+0.0s (Zero Lag)</strong></div>
+                <div class="hud-row"><span>Micro-Bin Slot</span><strong>BIN-M04 (Pre-Kitted)</strong></div>
+                <div class="hud-row"><span>Sample Dispatched</span><strong>Artisan Cake Sprinkles</strong></div>
+                <div class="hud-row"><span>QR Offer Code</span><strong>BAKE25 (Instant Re-Order)</strong></div>
+              </div>
+            </div>
+
+            <div class="sim-col">
+              <span class="sim-step-label">3. Unit Economics Snapshot</span>
+              <h4>Sample Insertion Fee: ₹25</h4>
+              <div class="split-bar">
+                <div class="split-qc" style="width: 65%;">QC 65%</div>
+                <div class="split-sp" style="width: 35%;">SP 35%</div>
+              </div>
+              <p class="sim-note">
+                D2C baker-topping brand reaches a high-intent baker at unboxing while Zepto/Blinkit earns high-margin auxiliary revenue.
+              </p>
+            </div>
+          </div>
+
+          <!-- Scenario 2: Morning Wellness -->
+          <div class="sim-panel panel-wellness">
+            <div class="sim-col">
+              <span class="sim-step-label">1. Live Q-Commerce Cart</span>
+              <h4>Rolled Oats + Green Tea + Honey</h4>
+              <ul class="cart-items-list">
+                <li><span>High-Protein Rolled Oats</span><span>In Basket</span></li>
+                <li><span>Himalayan Green Tea Bags</span><span>In Basket</span></li>
+                <li><span>Raw Wildflower Honey</span><span>In Basket</span></li>
+              </ul>
+              <div class="intent-chip">Detected Intent: <strong>Healthy Breakfast &amp; Wellness</strong></div>
+            </div>
+
+            <div class="sim-col sim-hud">
+              <span class="sim-step-label sim-step-cyan">2. Packer Scan-Gun Trigger</span>
+              <div class="hud-screen">
+                <div class="hud-row"><span>SLA Impact</span><strong class="text-emerald">+0.0s (Zero Lag)</strong></div>
+                <div class="hud-row"><span>Micro-Bin Slot</span><strong>BIN-W02 (Pre-Kitted)</strong></div>
+                <div class="hud-row"><span>Sample Dispatched</span><strong>Chia &amp; Seed Crunch Sachet</strong></div>
+                <div class="hud-row"><span>QR Offer Code</span><strong>MORNING20 (30-Day Track)</strong></div>
+              </div>
+            </div>
+
+            <div class="sim-col">
+              <span class="sim-step-label">3. Unit Economics Snapshot</span>
+              <h4>Sample Insertion Fee: ₹20</h4>
+              <div class="split-bar">
+                <div class="split-qc" style="width: 65%;">QC 65%</div>
+                <div class="split-sp" style="width: 35%;">SP 35%</div>
+              </div>
+              <p class="sim-note">
+                Replaces expensive ₹250+ social ad clicks with physical trial inside a breakfast order already arriving in 10 minutes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Scenario 3: Home Care -->
+          <div class="sim-panel panel-homecare">
+            <div class="sim-col">
+              <span class="sim-step-label">1. Live Q-Commerce Cart</span>
+              <h4>Dishwash Gel + Scrub Pads + Trash Bags</h4>
+              <ul class="cart-items-list">
+                <li><span>Lemon Dishwash Liquid</span><span>In Basket</span></li>
+                <li><span>Microfiber Scrub Pads</span><span>In Basket</span></li>
+                <li><span>Biodegradable Bin Liners</span><span>In Basket</span></li>
+              </ul>
+              <div class="intent-chip">Detected Intent: <strong>Kitchen &amp; Home Deep Clean</strong></div>
+            </div>
+
+            <div class="sim-col sim-hud">
+              <span class="sim-step-label sim-step-cyan">2. Packer Scan-Gun Trigger</span>
+              <div class="hud-screen">
+                <div class="hud-row"><span>SLA Impact</span><strong class="text-emerald">+0.0s (Zero Lag)</strong></div>
+                <div class="hud-row"><span>Micro-Bin Slot</span><strong>BIN-H09 (Pre-Kitted)</strong></div>
+                <div class="hud-row"><span>Sample Dispatched</span><strong>Plant-Based Surface Spray Pod</strong></div>
+                <div class="hud-row"><span>QR Offer Code</span><strong>CLEAN30 (Instant Re-Order)</strong></div>
+              </div>
+            </div>
+
+            <div class="sim-col">
+              <span class="sim-step-label">3. Unit Economics Snapshot</span>
+              <h4>Sample Insertion Fee: ₹18</h4>
+              <div class="split-bar">
+                <div class="split-qc" style="width: 70%;">QC 70%</div>
+                <div class="split-sp" style="width: 30%;">SP 30%</div>
+              </div>
+              <p class="sim-note">
+                High-frequency home care replenishment pairs naturally with a concentrated refill pod sample right at the point of use.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Innovations & Uniqueness -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>Key Innovations &amp; Uniqueness</h3>
+            <p>Three core pillars engineered into the SamplePulse middleware layer.</p>
+          </div>
+
+          <div class="three-col-grid">
+            <article class="card innovation-card">
+              <div class="icon-badge">&#9670;</div>
+              <h4>Predictive Cart Engine</h4>
+              <p>
+                Moves beyond basic demographics to real-time contextual intent matching based on basket recipe composition.
+              </p>
+            </article>
+
+            <article class="card innovation-card">
+              <div class="icon-badge">&#9889;</div>
+              <h4>Zero-SLA Dark Store Tech</h4>
+              <p>
+                Integrates directly into picker scan-guns with pre-kitted micro-bins, adding <strong>0 seconds</strong> to dark store packing time.
+              </p>
+            </article>
+
+            <article class="card innovation-card">
+              <div class="icon-badge">&#9635;</div>
+              <h4>Closed-Loop Attribution</h4>
+              <p>
+                Unique QR codes on sample packs offer instant discounts, linking physical sampling directly to digital re-orders.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 & 10: Market Opportunity (TAM / SAM / SOM) + Quick Commerce Visual Banner -->
+    <section id="market" class="section section-dark bg-dark-mesh">
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <span class="eyebrow eyebrow-cyan">Market Opportunity (TAM / SAM / SOM)</span>
+          <h2>Sizing the Dark-Store Sampling Opportunity</h2>
+          <p>Capturing high-intent physical trial across fast-growing quick-commerce networks and emerging D2C brands.</p>
+        </div>
+
+        <div class="tam-grid">
+          <article class="tam-card tam-tier-1">
+            <span class="tam-label">Total Addressable Market (TAM)</span>
+            <div class="tam-figure">₹45,000 Cr</div>
+            <h3>Q-Commerce &amp; D2C Ad/Sampling Spend</h3>
+            <p>
+              Total marketing budgets of FMCG &amp; D2C brands spent on product trial &amp; digital retail media globally/India.
+            </p>
+          </article>
+
+          <article class="tam-card tam-tier-2">
+            <span class="tam-label">Serviceable Addressable Market (SAM)</span>
+            <div class="tam-figure">₹6,500 Cr</div>
+            <h3>Dark Store Micro-Sampling Monetization</h3>
+            <p>
+              Addressable ad spend across top 3 QC networks (<strong>Blinkit, Zepto, Swiggy Instamart</strong>) in Tier 1 &amp; 2 cities.
+            </p>
+          </article>
+
+          <article class="tam-card tam-tier-3">
+            <span class="tam-label">Serviceable Obtainable Market (SOM)</span>
+            <div class="tam-figure">₹350 Cr</div>
+            <h3>SamplePulse 2-Year Capture Target</h3>
+            <p>
+              Initial <strong>5%</strong> capture of micro-sampling insertions in Tier-1 dark store networks.
+            </p>
+          </article>
+        </div>
+
+        <div class="qcom-spotlight">
+          <img
+            src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1400&q=80"
+            alt="Rapid urban parcel delivery logistics supporting quick commerce"
+            class="qcom-spotlight-img"
+          />
+          <div class="qcom-spotlight-text">
+            <span class="eyebrow eyebrow-cyan">Rapid Hyperlocal Fulfillment</span>
+            <h3>Built for 10-Minute Delivery Velocity</h3>
+            <p>
+              Quick commerce has compressed urban delivery timelines into minutes. SamplePulse turns every packed delivery bag into a targeted, trackable product discovery channel without adding friction to dark-store operations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 11 & 12: Existing Alternatives + Why Our Solution Is Better + Why Q-Commerce Can't Build Alone -->
+    <section id="moat" class="section section-light">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Competitive Landscape &amp; Moat</span>
+          <h2>Existing Alternatives &amp; Structural Advantages</h2>
+          <p>How SamplePulse compares against legacy acquisition channels—and why standalone platforms don't build it themselves.</p>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="table-wrap card">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Alternative</th>
+                <th>Targeting Precision</th>
+                <th>Cost per Trial</th>
+                <th>Operational Friction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Digital Ads (Meta/Google)</strong></td>
+                <td>Low–Medium (Interest based)</td>
+                <td>High (CAC ₹250+)</td>
+                <td>High ad fatigue, low physical conversion</td>
+              </tr>
+              <tr>
+                <td><strong>Native Q-Commerce Sampling</strong></td>
+                <td>Low (Generic blanket insertion)</td>
+                <td>High (Expensive fixed fee)</td>
+                <td>High dark store picking slowdowns</td>
+              </tr>
+              <tr>
+                <td><strong>Offline Mall/Supermarket Sampling</strong></td>
+                <td>Very Low (Random footfall)</td>
+                <td>Very High (Staffing + Setup)</td>
+                <td>No digital re-order tracking</td>
+              </tr>
+              <tr class="row-highlight">
+                <td><strong>SamplePulse Platform</strong></td>
+                <td><span class="pill-good">High (Predictive Cart Intent)</span></td>
+                <td><span class="pill-good">Low (₹15–25 per sample)</span></td>
+                <td><span class="pill-good">Zero (WMS API Integrated)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Why Our Solution Is Better -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>Why Our Solution Is Better</h3>
+          </div>
+          <div class="three-col-grid">
+            <article class="card advantage-card">
+              <div class="check-circle">&#10003;</div>
+              <h4>Higher Conversion at Peak Intent</h4>
+              <p>
+                Delivering physical product samples directly when consumer mindset is primed (e.g., cooking, cleaning) increases conversion rates by up to <strong>4x</strong> over static digital impressions.
+              </p>
+            </article>
+
+            <article class="card advantage-card">
+              <div class="check-circle">&#10003;</div>
+              <h4>Zero Operational Lag for Dark Stores</h4>
+              <p>
+                Standard sampling slows packer SLAs. SamplePulse pre-kits samples or utilizes automated picker-screen barcode triggers to maintain <strong>60-second</strong> packing targets.
+              </p>
+            </article>
+
+            <article class="card advantage-card">
+              <div class="check-circle">&#10003;</div>
+              <h4>Democratized Access for Early-Stage D2C</h4>
+              <p>
+                Unlike premium native ad packages costing lakhs upfront, SamplePulse offers a performance-based <strong>pay-per-sample</strong> model tailored for small startups.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Slide 12: Why Q-Commerce Platforms Can't Build SamplePulse on Their Own -->
+        <div class="sub-block">
+          <div class="sub-block-header">
+            <h3>Reasons: Q-Commerce Platforms Can’t Build SamplePulse on Their Own</h3>
+            <p>Four structural operational realities keep SamplePulse as a specialized B2B middleware layer.</p>
+          </div>
+
+          <div class="moat-layout">
+            <div class="moat-reasons-list">
+              <div class="card reason-item">
+                <span class="reason-index">01</span>
+                <p>
+                  Q-Commerce platforms thrive on <strong>10-min delivery</strong>, adding an unoptimized sample insertion system can increase the turnaround time (TAT), and for Q-Commerce, TAT is non-negotiable.
+                </p>
+              </div>
+              <div class="card reason-item">
+                <span class="reason-index">02</span>
+                <p>
+                  Emerging F&amp;B brands require <strong>deep customer feedback and conversion tracking</strong>, which q-commerce platforms are not built to deliver.
+                </p>
+              </div>
+              <div class="card reason-item">
+                <span class="reason-index">03</span>
+                <p>
+                  Brands want a <strong>single partner to run campaigns on different q-commerce platforms</strong>, as they want to target different customer bases of different platforms.
+                </p>
+              </div>
+              <div class="card reason-item">
+                <span class="reason-index">04</span>
+                <p>
+                  Acquiring hundreds of D2C F&amp;B brands would require a <strong>specialised B2B sales and account management team</strong> that Q-Commerce platforms won’t want to maintain.
+                </p>
+              </div>
+            </div>
+
+            <div class="moat-visual-card">
+              <img
+                src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1000&q=80"
+                alt="Dark store warehouse shelving and high-speed order fulfillment"
+              />
+              <div class="moat-visual-caption">
+                <strong>TAT Is Non-Negotiable</strong>
+                <span>Cross-platform orchestration + brand analytics + B2B sales belong in a dedicated middleware layer.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 13 & 14: Revenue Generation Model + Lean Business Canvas -->
+    <section id="economics" class="section section-dark bg-dark-mesh">
+      <div class="container">
+        <div class="section-heading section-heading-light">
+          <span class="eyebrow eyebrow-cyan">Business Model &amp; Execution Blueprint</span>
+          <h2>Revenue Generation Model &amp; Lean Business Canvas</h2>
+          <p>Aligned incentives across D2C brands, quick-commerce dark stores, and SamplePulse.</p>
+        </div>
+
+        <!-- Revenue Model -->
+        <div class="two-col-cards">
+          <article class="card dark-glass-card">
+            <span class="mini-label">Brand Monetization</span>
+            <h3>Pay-Per-Sample Insertion Fee &amp; SaaS Analytics</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>B2B Pricing:</strong> D2C brands pay SamplePulse <strong>₹15 – ₹30</strong> per sample insertion based on targeting specificity (e.g., category-level vs. exact recipe-level intent).
+              </li>
+              <li>
+                <strong>Brand Analytics Dashboard:</strong> Monthly subscription tiers (<strong>₹10,000/mo</strong>) for brands to access live cohort attribution metrics and conversion data.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card dark-glass-card">
+            <span class="mini-label">Revenue Sharing with Q-Commerce</span>
+            <h3>High-Margin Dark Store Partnership Split</h3>
+            <ul class="clean-list">
+              <li>
+                <strong>Partner Pay-out:</strong> We share <strong>60–70%</strong> of the insertion fee directly with Zepto/Blinkit as net revenue margin for dark store fulfillment.
+              </li>
+              <li>
+                <strong>SamplePulse Margin:</strong> Retain <strong>30–40%</strong> take-rate for algorithmic matching, WMS software integration, and digital attribution tracking.
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Lean Business Canvas (6-Block Grid from Slide 14) -->
+        <div class="sub-block">
+          <div class="sub-block-header sub-block-light">
+            <h3>Lean Business Canvas</h3>
+            <p>Core strategic blocks summarizing how SamplePulse operates and scales.</p>
+          </div>
+
+          <div class="canvas-grid">
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-1"></div>
+              <h4>Problems</h4>
+              <ul>
+                <li>Rising digital CAC for D2C brands</li>
+                <li>Low dark store contribution margins (3–5%)</li>
+                <li>Low AOV for Q-COMMERCE platforms and less revenue stream</li>
+              </ul>
+            </article>
+
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-2"></div>
+              <h4>Solution</h4>
+              <ul>
+                <li>Zero-friction in-bag sample dispatch</li>
+                <li>Real-time basket intent engine</li>
+                <li>Closed-loop 30-day app re-order attribution</li>
+              </ul>
+            </article>
+
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-3"></div>
+              <h4>Unique Value Prop</h4>
+              <ul>
+                <li>100% unboxing tactile trail</li>
+                <li>Contextual intent basket matching</li>
+                <li>High-margin auxiliary revenue for Q-Commerce</li>
+              </ul>
+            </article>
+
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-4"></div>
+              <h4>Unfair Advantage</h4>
+              <ul>
+                <li>Proprietary dark-store HHT route-picker integration</li>
+                <li>Zero-SLA friction micro-bin co-location workflow</li>
+              </ul>
+            </article>
+
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-5"></div>
+              <h4>Customer Segments</h4>
+              <ul>
+                <li>D2C FMCG / F&amp;B Brand Growth Levels</li>
+                <li>Q-Commerce Dark Store Operations Teams</li>
+              </ul>
+            </article>
+
+            <article class="canvas-card">
+              <div class="canvas-bar bar-accent-6"></div>
+              <h4>Revenue Streams</h4>
+              <ul>
+                <li>₹10–15 per-sample insertion fee (per-sample insertion model)</li>
+                <li>Monthly SaaS dashboard analytics subscription</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Final Closing CTA Banner (Slide 15) -->
+        <div class="closing-cta-box">
+          <div class="closing-brand">Sample<span>Pulse</span></div>
+          <h3>Unlocking High-Margin Monetisation for Q-Commerce &amp; Low-CAC Growth for D2C Startups.</h3>
+          <div class="hero-cta-row closing-actions">
+            <label for="pilot-modal" class="btn btn-primary">Launch a Sampling Pilot</label>
+            <a href="#simulator" class="btn btn-ghost">Replay Cart Simulator</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span class="brand-name">Sample<span>Pulse</span></span>
+      </div>
+      <p>Predictive Micro-Sampling Platform for Quick Commerce &amp; D2C Brands &bull; Built with Pure HTML &amp; CSS</p>
+      <a href="#top" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Pure-CSS Modal Dialog -->
+  <div class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Connect With SamplePulse</h3>
+        <label for="pilot-modal" class="modal-close" aria-label="Close modal">&times;</label>
+      </div>
+      <p>
+        Interested in running a contextual sampling pilot for your D2C brand or exploring dark-store insertion workflows?
+      </p>
+      <form class="modal-form" action="#top">
+        <label>
+          <span>Organization / Brand Name</span>
+          <input type="text" placeholder="e.g., Artisanal Foods or Dark Store Ops" required />
+        </label>
+        <label>
+          <span>Work Email</span>
+          <input type="email" placeholder="name@company.com" required />
+        </label>
+        <label>
+          <span>Primary Interest</span>
+          <select>
+            <option>D2C Brand — Contextual Micro-Sampling</option>
+            <option>Q-Commerce — Dark Store Monetization</option>
+            <option>Investor / Ecosystem Partnership</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <label for="pilot-modal" class="btn btn-ghost-dark">Cancel</label>
+          <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
