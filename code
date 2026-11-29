@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamplePulse — Predictive Micro-Sampling Pitch Deck</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (CSS only, zero JS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET (PURE CSS VARIABLES)
+       ========================================================================== */
+    :root {
+      --navy-950: #050914;
+      --navy-900: #080E1E;
+      --navy-800: #0F172A;
+      --navy-700: #1E293B;
+      --slate-50:  #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-800: #1E293B;
+      --cyan-400:  #38BDF8;
+      --cyan-500:  #0EA5E9;
+      --cyan-600:  #0284C7;
+      --mint-400:  #34D399;
+      --mint-500:  #10B981;
+      --mint-600:  #059669;
+      --amber-500: #F59E0B;
+      --rose-500:  #EF4444;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-card: 0 20px 40px -15px rgba(8, 14, 30, 0.08);
+      --shadow-glow: 0 0 40px rgba(14, 165, 233, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background-color: var(--navy-900);
+      overflow-x: hidden;
+    }
+
+    body {
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       2. FIXED TOP NAVIGATION BAR (PURE CSS)
+       ========================================================================== */
+    .deck-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 14, 30, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 0.65rem 1.5rem;
+    }
+
+    .deck-nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-pulse-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan-400), var(--mint-400));
+      box-shadow: 0 0 12px var(--cyan-400);
+      animation: pulseBeat 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.2rem 0;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-pills a:hover,
+    .nav-pills a:focus {
+      color: #FFFFFF;
+      background: rgba(14, 165, 233, 0.18);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .tech-badge {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.2));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       3. SLIDE SECTION FRAMEWORK & ALTERNATING THEMES
+       ========================================================================== */
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      padding: 6rem 1.5rem 4.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-dark {
+      background-color: var(--navy-900);
+      color: #F8FAFC;
+      background-image:
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.11), transparent 40%);
+    }
+
+    .slide-light {
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      background-image:
+        radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.08), transparent 45%);
+    }
+
+    .container {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide-header {
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .slide-light .slide-kicker {
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--cyan-600);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+
+    .slide-dark .slide-kicker {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan-400);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .slide-title {
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .slide-subtitle {
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-top: 0.65rem;
+    }
+
+    .slide-light .slide-subtitle { color: var(--slate-600); }
+    .slide-dark .slide-subtitle { color: #94A3B8; }
+
+    .slide-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .slide-light .slide-number {
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
+
+    .slide-dark .slide-number {
+      background: rgba(255, 255, 255, 0.07);
+      color: #94A3B8;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ==========================================================================
+       4. SHARED CARD, GRID & ICON STYLES
+       ========================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card-light {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-light:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.45);
+      box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.14);
+    }
+
+    .card-dark {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-dark:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .icon-cyan {
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--cyan-500);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+    }
+
+    .icon-mint {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--mint-500);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .icon-amber {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber-500);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .icon-rose {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--rose-500);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--cyan-400) 0%, var(--mint-400) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==========================================================================
+       SLIDE 1: HERO / TITLE SLIDE
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.06;
+      margin-bottom: 1.25rem;
+      color: #FFFFFF;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      color: #CBD5E1;
+      font-weight: 500;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, var(--cyan-500), var(--mint-500));
+      color: #050914;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 14px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 35px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: #F8FAFC;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--cyan-400);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-stat-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.78rem;
+      color: #94A3B8;
+      font-weight: 500;
+    }
+
+    .hero-visual-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: var(--shadow-glow);
+      background: var(--navy-800);
+    }
+
+    .hero-visual-card img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      opacity: 0.88;
+    }
+
+    .hero-overlay-badge {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      background: rgba(8, 14, 30, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+    }
+
+    /* ==========================================================================
+       SLIDE 2: SPECIFIC PROBLEM ADDRESSED (DUAL BOTTLENECK)
+       ========================================================================== */
+    .split-visual-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.25rem;
+      align-items: stretch;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      min-height: 360px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+      background: rgba(8, 14, 30, 0.86);
+      color: #F8FAFC;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .bottleneck-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       SLIDE 3: TARGET USERS & CUSTOMERS (PURE CSS INTERACTIVE TABS)
+       ========================================================================== */
+    .css-tabs {
+      width: 100%;
+    }
+
+    .css-tabs input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tab-controls {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.4rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-controls label {
+      cursor: pointer;
+      padding: 0.7rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #94A3B8;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    #tab-all:checked ~ .tab-controls label[for="tab-all"],
+    #tab-qcom:checked ~ .tab-controls label[for="tab-qcom"],
+    #tab-d2c:checked ~ .tab-controls label[for="tab-d2c"] {
+      background: linear-gradient(135deg, var(--cyan-500), var(--mint-500));
+      color: #050914;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    #tab-qcom:checked ~ .tab-panels .panel-d2c {
+      display: none;
+    }
+    #tab-qcom:checked ~ .tab-panels {
+      grid-template-columns: 1fr;
+    }
+
+    #tab-d2c:checked ~ .tab-panels .panel-qcom {
+      display: none;
+    }
+    #tab-d2c:checked ~ .tab-panels {
+      grid-template-columns: 1fr;
+    }
+
+    .entity-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .chip {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan-400);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+    }
+
+    .chip-mint {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: var(--mint-400);
+    }
+
+    /* ==========================================================================
+       SLIDE 4: SIGNIFICANCE OF THE PROBLEM
+       ========================================================================== */
+    .hero-kpi-banner {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+    }
+
+    .big-stat-number {
+      font-size: clamp(3rem, 6vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, #F59E0B, #EF4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==========================================================================
+       SLIDE 5: DATA BREAKDOWN (CSS + SVG CHARTS)
+       ========================================================================== */
+    .chart-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .chart-card.red-top::before {
+      background: linear-gradient(90deg, #EF4444, #F97316);
+    }
+
+    .chart-card.amber-top::before {
+      background: linear-gradient(90deg, #F59E0B, #EAB308);
+    }
+
+    .pill-alert-red {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.18);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .pill-alert-amber {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    .svg-chart-wrap {
+      margin: 1.5rem 0;
+      background: rgba(5, 9, 20, 0.65);
+      border-radius: 16px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* ==========================================================================
+       SLIDE 6: PROPOSED SOLUTION (PURE CSS INTERACTIVE BASKET ENGINE DEMO)
+       ========================================================================== */
+    .basket-demo-box {
+      background: #FFFFFF;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .basket-demo-box input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .basket-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    .basket-selector label {
+      cursor: pointer;
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      border: 1px solid var(--slate-200);
+      transition: all 0.25s ease;
+    }
+
+    #cart-baking:checked ~ .basket-selector label[for="cart-baking"],
+    #cart-fitness:checked ~ .basket-selector label[for="cart-fitness"],
+    #cart-skincare:checked ~ .basket-selector label[for="cart-skincare"] {
+      background: var(--navy-900);
+      color: #FFFFFF;
+      border-color: var(--cyan-500);
+      box-shadow: 0 8px 20px rgba(8, 14, 30, 0.2);
+    }
+
+    .basket-scenario {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #cart-baking:checked ~ .scenario-baking,
+    #cart-fitness:checked ~ .scenario-fitness,
+    #cart-skincare:checked ~ .scenario-skincare {
+      display: block;
+    }
+
+    .pipeline-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .pipeline-node {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+
+    .pipeline-node.highlight-node {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.12));
+      border: 1.5px solid var(--mint-500);
+    }
+
+    .pipeline-arrow {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--cyan-500);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       SLIDE 8: MARKET OPPORTUNITY (TAM / SAM / SOM CONCENTRIC FUNNEL)
+       ========================================================================== */
+    .market-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .concentric-visual {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-tam {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.14), rgba(14, 165, 233, 0.26));
+      border: 2px dashed rgba(14, 165, 233, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 1.5rem;
+      position: relative;
+    }
+
+    .ring-sam {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.38));
+      border: 2px solid rgba(52, 211, 153, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 1.35rem;
+      margin-top: auto;
+      margin-bottom: 0.75rem;
+    }
+
+    .ring-som {
+      width: 56%;
+      height: 56%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan-500), var(--mint-500));
+      color: #050914;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: auto;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+      padding: 0.5rem;
+    }
+
+    .market-bar-track {
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.85rem;
+    }
+
+    .market-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan-500), var(--mint-500));
+    }
+
+    /* ==========================================================================
+       SLIDE 9: QUICK COMMERCE ECOSYSTEM BANNER
+       ========================================================================== */
+    .ecosystem-banner {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 460px;
+      display: flex;
+      align-items: flex-end;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6);
+    }
+
+    .ecosystem-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ecosystem-banner-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      background: linear-gradient(to top, rgba(5, 9, 20, 0.96) 25%, rgba(5, 9, 20, 0.55) 75%, transparent 100%);
+    }
+
+    .route-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .route-step {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+
+    /* ==========================================================================
+       SLIDE 10: EXISTING ALTERNATIVES & COMPETITORS (COMPARISON MATRIX)
+       ========================================================================== */
+    .matrix-wrapper {
+      overflow-x: auto;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-card);
+      background: #FFFFFF;
+    }
+
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      text-align: left;
+    }
+
+    .comp-table th {
+      background: var(--navy-900);
+      color: #F8FAFC;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 1.15rem 1.4rem;
+    }
+
+    .comp-table td {
+      padding: 1.15rem 1.4rem;
+      border-bottom: 1px solid var(--slate-200);
+      font-size: 0.94rem;
+      color: var(--slate-700);
+    }
+
+    .comp-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table tr.winner-row {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.14));
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .comp-table tr.winner-row td:first-child {
+      border-left: 5px solid var(--mint-500);
+    }
+
+    .badge-bad {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #B91C1C;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #B45309;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-win {
+      display: inline-block;
+      background: #D1FAE5;
+      color: #047857;
+      padding: 0.28rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       SLIDE 12: DEFENSIBILITY & MOAT
+       ========================================================================== */
+    .moat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .moat-item {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-left: 5px solid var(--mint-400);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .moat-item:hover {
+      transform: translateX(6px);
+      border-color: var(--mint-400);
+    }
+
+    /* ==========================================================================
+       SLIDE 13: REVENUE GENERATION MODEL
+       ========================================================================== */
+    .rev-split-bar {
+      display: flex;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 1.25rem 0;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .rev-partner {
+      width: 65%;
+      background: linear-gradient(135deg, var(--cyan-500), var(--cyan-600));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.75rem;
+    }
+
+    .rev-samplepulse {
+      width: 35%;
+      background: linear-gradient(135deg, var(--mint-500), var(--mint-600));
+      color: #050914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.75rem;
+    }
+
+    /* ==========================================================================
+       SLIDE 14: LEAN BUSINESS CANVAS (6-PILLAR INTERACTIVE GRID)
+       ========================================================================== */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .canvas-pillar {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-top: 4px solid var(--mint-400);
+      border-radius: 18px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .canvas-pillar:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan-400);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .canvas-pillar h4 {
+      color: var(--mint-400);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .canvas-pillar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .canvas-pillar li {
+      font-size: 0.9rem;
+      color: #E2E8F0;
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .canvas-pillar li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-400);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       SLIDE 15: CLOSING SLIDE
+       ========================================================================== */
+    .closing-box {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      border-radius: 32px;
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.2), rgba(15, 23, 42, 0.92) 65%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split-visual-grid,
+      .market-grid,
+      .grid-2,
+      .grid-3,
+      .canvas-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .route-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pipeline-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .slide {
+        padding: 5.25rem 1rem 3.5rem;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .route-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .tech-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       FIXED TOP NAVIGATION BAR (PURE CSS ANCHOR PILLS)
+       ======================================================================== -->
+  <nav class="deck-nav" aria-label="Pitch Deck Slide Navigation">
+    <div class="deck-nav-inner">
+      <a href="#slide-1" class="brand-logo">
+        <span class="brand-pulse-dot" aria-hidden="true"></span>
+        <span>SamplePulse</span>
+      </a>
+
+      <div class="nav-pills">
+        <a href="#slide-1">01 Pitch</a>
+        <a href="#slide-2">02 Problem</a>
+        <a href="#slide-3">03 Users</a>
+        <a href="#slide-4">04 Urgency</a>
+        <a href="#slide-5">05 Data</a>
+        <a href="#slide-6">06 Solution</a>
+        <a href="#slide-7">07 Tech</a>
+        <a href="#slide-8">08 Market</a>
+        <a href="#slide-9">09 Ecosystem</a>
+        <a href="#slide-10">10 Matrix</a>
+        <a href="#slide-11">11 Edge</a>
+        <a href="#slide-12">12 Moat</a>
+        <a href="#slide-13">13 Revenue</a>
+        <a href="#slide-14">14 Canvas</a>
+        <a href="#slide-15">15 Vision</a>
+      </div>
+
+      <span class="tech-badge">PURE HTML + CSS ONLY</span>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       SLIDE 1: HERO / TITLE SLIDE
+       ======================================================================== -->
+  <section id="slide-1" class="slide slide-dark">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="slide-kicker">
+            <!-- Inline SVG Spark Icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Business Model Pitch Deck &bull; Slide 01 / 15
+          </span>
+
+          <h1 class="hero-title">
+            Sample<span class="text-gradient">Pulse</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Predictive Micro-Sampling Platform for Quick Commerce &amp; D2C Brands — turning 10-minute dark store deliveries into high-intent physical product trials.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#slide-2" class="btn-primary">
+              Explore Pitch Deck
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#slide-6" class="btn-secondary">
+              Try Live Cart Engine Demo
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="hero-stat-val text-gradient">₹15–25</div>
+              <div class="hero-stat-lbl">Cost Per Targeted Sample</div>
+            </div>
+            <div>
+              <div class="hero-stat-val">0 Sec</div>
+              <div class="hero-stat-lbl">Dark Store SLA Delay</div>
+            </div>
+            <div>
+              <div class="hero-stat-val text-gradient">4x</div>
+              <div class="hero-stat-lbl">Trial-to-Order Conversion</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+            alt="Modern dark store fulfillment logistics warehouse"
+            onerror="this.src='https://placehold.co/800x600/0F172A/38BDF8?text=SamplePulse+Dark+Store+Engine'"
+          />
+          <div class="hero-overlay-badge">
+            <div style="font-size: 0.75rem; font-weight: 800; color: #34D399; text-transform: uppercase; letter-spacing: 0.08em;">
+              B2B Middleware Architecture
+            </div>
+            <div style="font-size: 0.95rem; font-weight: 700; color: #FFFFFF; margin-top: 0.25rem;">
+              Real-Time Basket Intent &rarr; HHT Scan-Gun Trigger &rarr; Doorstep Trial
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 2: SPECIFIC PROBLEM ADDRESSED ("THE DUAL BOTTLENECK")
+       ======================================================================== -->
+  <section id="slide-2" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Specific Problem Addressed</span>
+          <h2 class="slide-title">The Dual Bottleneck</h2>
+          <p class="slide-subtitle">
+            Both hyperlocal Quick Commerce platforms and emerging D2C startups face structural unit-economics roadblocks that prevent sustainable scale.
+          </p>
+        </div>
+        <span class="slide-number">02 / 15</span>
+      </div>
+
+      <div class="split-visual-grid">
+        <div class="photo-frame">
+          <img
+            src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80"
+            alt="Warehouse picker scanning inventory in dark store"
+            onerror="this.src='https://placehold.co/800x700/1E293B/FFFFFF?text=Dark+Store+Fulfillment+Bottleneck'"
+          />
+          <div class="photo-caption">
+            <strong>Dark Store Reality:</strong> Fixed fulfillment costs leave razor-thin contribution margins on low-AOV grocery baskets.
+          </div>
+        </div>
+
+        <div class="bottleneck-stack">
+          <div class="card-light">
+            <div class="icon-box icon-cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.65rem; color: var(--navy-900);">
+              Q-Commerce Platforms
+            </h3>
+            <p style="color: var(--slate-600); font-size: 0.98rem;">
+              Quick Commerce apps like <strong>Zepto</strong> face strict structural profitability caps. Delivery costs are fixed, and increasing average order value (AOV) by <strong>₹200</strong> is operationally unachievable with current order volume profiles.
+            </p>
+          </div>
+
+          <div class="card-light">
+            <div class="icon-box icon-rose">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </div>
+            <h3 style="font-size: 1.35rem; margin-bottom: 0.65rem; color: var(--navy-900);">
+              D2C Startups
+            </h3>
+            <p style="color: var(--slate-600); font-size: 0.98rem;">
+              Emerging brands face skyrocketing <strong>Customer Acquisition Costs (CAC)</strong> on digital channels (Meta/Google), while traditional sampling burns cash without targeted attribution or guaranteed delivery.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 3: TARGET USERS & CUSTOMERS (PURE CSS RADIO TABS)
+       ======================================================================== -->
+  <section id="slide-3" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Two-Sided B2B Ecosystem</span>
+          <h2 class="slide-title">Target Users &amp; Customers</h2>
+          <p class="slide-subtitle">
+            Filter stakeholder segments below using our pure-CSS interactive switcher to inspect their exact operational and growth needs.
+          </p>
+        </div>
+        <span class="slide-number">03 / 15</span>
+      </div>
+
+      <div class="css-tabs">
+        <input type="radio" name="user-tabs" id="tab-all" checked />
+        <input type="radio" name="user-tabs" id="tab-qcom" />
+        <input type="radio" name="user-tabs" id="tab-d2c" />
+
+        <div class="tab-controls" role="tablist">
+          <label for="tab-all">All Stakeholders (2)</label>
+          <label for="tab-qcom">1. Q-Commerce Platforms</label>
+          <label for="tab-d2c">2. Emerging D2C Startups</label>
+        </div>
+
+        <div class="grid-2 tab-panels">
+          <!-- Panel 1: Q-Commerce Platforms -->
+          <article class="card-dark panel-qcom">
+            <div class="icon-box icon-cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </div>
+            <h3 style="font-size: 1.45rem; color: #FFFFFF;">1. Q-Commerce Platforms</h3>
+
+            <div class="entity-chips">
+              <span class="chip">Zepto</span>
+              <span class="chip">Blinkit</span>
+              <span class="chip">Swiggy Instamart</span>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.04); border-radius: 14px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08);">
+              <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan-400); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem;">
+                Key Need
+              </div>
+              <p style="color: #CBD5E1; font-size: 0.96rem;">
+                High-margin adtech &amp; sampling monetization layers that boost revenue per order <strong>without increasing dark-store picking times or warehouse footprints</strong>.
+              </p>
+            </div>
+          </article>
+
+          <!-- Panel 2: Emerging D2C Startups -->
+          <article class="card-dark panel-d2c">
+            <div class="icon-box icon-mint">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3 style="font-size: 1.45rem; color: #FFFFFF;">2. Emerging D2C Startups</h3>
+
+            <div class="entity-chips">
+              <span class="chip chip-mint">Gourmet Food</span>
+              <span class="chip chip-mint">Personal Care</span>
+              <span class="chip chip-mint">Home &amp; Beverage Brands</span>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.04); border-radius: 14px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08);">
+              <div style="font-size: 0.78rem; font-weight: 800; color: var(--mint-400); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem;">
+                Key Need
+              </div>
+              <p style="color: #CBD5E1; font-size: 0.96rem;">
+                Direct physical placement into hands of high-intent buyers at the exact moment of need, <strong>cutting CAC by over 50%</strong> compared to digital ads.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 4: SIGNIFICANCE OF THE PROBLEM
+       ======================================================================== -->
+  <section id="slide-4" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Significance of the Problem</span>
+          <h2 class="slide-title">A Make-or-Break Economic Barrier</h2>
+          <p class="slide-subtitle">
+            Why solving customer acquisition and unit profitability is an existential priority across Indian retail and quick commerce.
+          </p>
+        </div>
+        <span class="slide-number">04 / 15</span>
+      </div>
+
+      <div class="hero-kpi-banner">
+        <div>
+          <div style="font-size: 0.82rem; font-weight: 800; color: var(--cyan-400); text-transform: uppercase; letter-spacing: 0.08em;">
+            Macro Acquisition Headwind
+          </div>
+          <h3 style="font-size: 1.65rem; margin-top: 0.35rem;">Digital CAC Inflation (3 Yrs)</h3>
+          <p style="color: #94A3B8; font-size: 0.95rem; max-width: 540px; margin-top: 0.35rem;">
+            Paid social and search auctions have reached saturation, forcing emerging consumer brands to pay 3.5x more to acquire a single trial customer.
+          </p>
+        </div>
+        <div class="big-stat-number">3.5x</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-light">
+          <div class="icon-box icon-rose">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.65rem; color: var(--navy-900);">
+            D2C Crisis: 85%+ Seed Failure Rate
+          </h3>
+          <p style="color: var(--slate-600); font-size: 0.98rem;">
+            Over <strong>85% of seed-funded D2C brands fail</strong> due to unsustainable digital ad spending, where customer acquisition costs frequently exceed initial order gross margins.
+          </p>
+        </div>
+
+        <div class="card-light">
+          <div class="icon-box icon-amber">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.65rem; color: var(--navy-900);">
+            Q-Commerce Urgency: ₹45–60 Fulfillment Cost
+          </h3>
+          <p style="color: var(--slate-600); font-size: 0.98rem;">
+            Delivery networks incur <strong>₹45–60 fulfillment costs per order</strong>. Without high-margin adtech &amp; sampling revenue fees, reaching net unit profitability remains mathematically impossible.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 5: DATA BREAKDOWN ("RISING COSTS, FALLING ATTENTION")
+       ======================================================================== -->
+  <section id="slide-5" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Data Breakdown</span>
+          <h2 class="slide-title">Rising Costs, Falling Attention</h2>
+          <p class="slide-subtitle">
+            Digital acquisition economics are shifting rapidly across global markets as ad costs surge and consumer attention spans collapse.
+          </p>
+        </div>
+        <span class="slide-number">05 / 15</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- GRAPH 1: DIGITAL AD CAC (2018-2026) -->
+        <div class="chart-card red-top">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: #94A3B8; letter-spacing: 0.06em;">
+              GRAPH 1: DIGITAL AD CAC (2018–2026)
+            </span>
+            <span class="pill-alert-red">SEVERE INFLATION</span>
+          </div>
+
+          <h3 style="font-size: 1.65rem; color: #FFFFFF; margin-top: 0.85rem;">
+            +222% Increase in Customer Acquisition Cost
+          </h3>
+
+          <div class="svg-chart-wrap">
+            <!-- Bespoke Inline SVG Rising Curve Chart -->
+            <svg viewBox="0 0 420 150" width="100%" height="145" aria-label="Rising CAC Line Chart 2018 to 2026">
+              <defs>
+                <linearGradient id="redArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#EF4444" stop-opacity="0.42" />
+                  <stop offset="100%" stop-color="#EF4444" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="20" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+              <line x1="20" y1="75" x2="400" y2="75" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+              <line x1="20" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,0.14)" />
+              <!-- Area Fill -->
+              <path d="M 30 112 Q 160 95, 250 65 T 390 22 L 390 120 L 30 120 Z" fill="url(#redArea)" />
+              <!-- Stroke Line -->
+              <path d="M 30 112 Q 160 95, 250 65 T 390 22" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" />
+              <!-- Data Points -->
+              <circle cx="30" cy="112" r="5" fill="#F87171" />
+              <circle cx="210" cy="78" r="5" fill="#F87171" />
+              <circle cx="390" cy="22" r="7" fill="#EF4444" stroke="#FFFFFF" stroke-width="2" />
+              <!-- Labels -->
+              <text x="22" y="138" fill="#94A3B8" font-size="11" font-weight="600">2018 (1.0x)</text>
+              <text x="190" y="138" fill="#94A3B8" font-size="11" font-weight="600">2022 (2.1x)</text>
+              <text x="335" y="138" fill="#FCA5A5" font-size="11" font-weight="700">2026 (+222%)</text>
+            </svg>
+          </div>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; color: #CBD5E1; font-size: 0.92rem;">
+            <li>&bull; Driven by strict privacy changes &amp; saturated bidding markets</li>
+            <li>&bull; Average display CTRs have dropped <strong>below 0.9%</strong></li>
+          </ul>
+        </div>
+
+        <!-- GRAPH 2: SHRINKING GEN Z ATTENTION -->
+        <div class="chart-card amber-top">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span style="font-size: 0.8rem; font-weight: 800; color: #94A3B8; letter-spacing: 0.06em;">
+              GRAPH 2: SHRINKING GEN Z ATTENTION
+            </span>
+            <span class="pill-alert-amber">EXTREME FATIGUE</span>
+          </div>
+
+          <h3 style="font-size: 1.65rem; color: #FFFFFF; margin-top: 0.85rem;">
+            8.25s Avg. Gen Z Visual Attention Span <span style="font-size: 1rem; color: #94A3B8; font-weight: 500;">(vs 12s in 2000)</span>
+          </h3>
+
+          <div class="svg-chart-wrap">
+            <!-- Bespoke Inline SVG Declining Attention Curve -->
+            <svg viewBox="0 0 420 150" width="100%" height="145" aria-label="Declining Gen Z Attention Span Chart">
+              <defs>
+                <linearGradient id="amberArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <line x1="20" y1="30" x2="400" y2="30" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+              <line x1="20" y1="75" x2="400" y2="75" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4" />
+              <line x1="20" y1="120" x2="400" y2="120" stroke="rgba(255,255,255,0.14)" />
+              <path d="M 30 30 Q 170 50, 260 85 T 390 106 L 390 120 L 30 120 Z" fill="url(#amberArea)" />
+              <path d="M 30 30 Q 170 50, 260 85 T 390 106" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" />
+              <circle cx="30" cy="30" r="6" fill="#FBBF24" />
+              <circle cx="390" cy="106" r="7" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2" />
+              <text x="22" y="138" fill="#94A3B8" font-size="11" font-weight="600">Year 2000 (12.0s)</text>
+              <text x="320" y="138" fill="#FCD34D" font-size="11" font-weight="700">Today (8.25s)</text>
+            </svg>
+          </div>
+
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.55rem; color: #CBD5E1; font-size: 0.92rem;">
+            <li>&bull; Exposure: <strong>6,000 to 10,000 ads</strong> per user every single day</li>
+            <li>&bull; Triggers instant skipping behavior &amp; permanent banner blindness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 6: PROPOSED SOLUTION OVERVIEW ("ALGORITHMIC CONTEXTUAL SAMPLING")
+       ======================================================================== -->
+  <section id="slide-6" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Proposed Solution Overview</span>
+          <h2 class="slide-title">Algorithmic Contextual Sampling</h2>
+          <p class="slide-subtitle">
+            SamplePulse serves as an intelligent B2B middleware platform connecting D2C brands to Q-Commerce dark stores in real time.
+          </p>
+        </div>
+        <span class="slide-number">06 / 15</span>
+      </div>
+
+      <!-- Pure CSS Interactive Basket Intent Engine Simulator -->
+      <div class="basket-demo-box" style="margin-bottom: 2rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase; letter-spacing: 0.08em;">
+              Interactive CSS Predictive Engine Simulator
+            </span>
+            <h3 style="font-size: 1.25rem; color: var(--navy-900); margin-top: 0.2rem;">
+              Select a Live Customer Q-Commerce Basket to See Instant Sample Matching:
+            </h3>
+          </div>
+          <span style="font-size: 0.78rem; font-weight: 700; color: var(--slate-500);">Click a basket below &darr;</span>
+        </div>
+
+        <input type="radio" name="basket-sim" id="cart-baking" checked />
+        <input type="radio" name="basket-sim" id="cart-fitness" />
+        <input type="radio" name="basket-sim" id="cart-skincare" />
+
+        <div class="basket-selector">
+          <label for="cart-baking">Basket A: Flour + Cocoa + Eggs (Slide Example)</label>
+          <label for="cart-fitness">Basket B: Oats + Peanut Butter + Bananas</label>
+          <label for="cart-skincare">Basket C: Green Tea + Honey + Lemon</label>
+        </div>
+
+        <!-- Scenario 1: Exact PPT Example -->
+        <div class="basket-scenario scenario-baking">
+          <div class="pipeline-flow">
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--slate-500); text-transform: uppercase;">1. Live Cart Contents</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">Flour + Cocoa + Eggs</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Detected Intent: <strong>Home Baking</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--cyan-600); text-transform: uppercase;">2. Packer Scan-Gun Prompt</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">HHT Trigger: Bin #S-04</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Insert <strong>Gourmet Cake Sprinkles Sample</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node highlight-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase;">3. Win-Win Economics</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">High-Margin Bag Fee</div>
+              <div style="font-size: 0.84rem; color: var(--slate-700); margin-top: 0.25rem;">Brand gets peak-intent physical trial; Q-Commerce earns net profit per bag.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario 2 -->
+        <div class="basket-scenario scenario-fitness">
+          <div class="pipeline-flow">
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--slate-500); text-transform: uppercase;">1. Live Cart Contents</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">Rolled Oats + Peanut Butter</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Detected Intent: <strong>Clean Breakfast / Fitness</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--cyan-600); text-transform: uppercase;">2. Packer Scan-Gun Prompt</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">HHT Trigger: Bin #S-11</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Insert <strong>Plant Protein Sachet Sample</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node highlight-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase;">3. Win-Win Economics</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">QR Instant Re-Order</div>
+              <div style="font-size: 0.84rem; color: var(--slate-700); margin-top: 0.25rem;">4x conversion over Meta ads with zero warehouse SLA delay.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario 3 -->
+        <div class="basket-scenario scenario-skincare">
+          <div class="pipeline-flow">
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--slate-500); text-transform: uppercase;">1. Live Cart Contents</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">Chamomile Tea + Raw Honey</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Detected Intent: <strong>Evening Wellness Ritual</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--cyan-600); text-transform: uppercase;">2. Packer Scan-Gun Prompt</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">HHT Trigger: Bin #S-08</div>
+              <div style="font-size: 0.84rem; color: var(--slate-600); margin-top: 0.25rem;">Insert <strong>Ayurvedic Night Serum Mini</strong></div>
+            </div>
+            <div class="pipeline-arrow">&rarr;</div>
+            <div class="pipeline-node highlight-node">
+              <div style="font-size: 0.72rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase;">3. Win-Win Economics</div>
+              <div style="font-weight: 800; font-size: 1.05rem; color: var(--navy-900); margin-top: 0.3rem;">100% Unboxing Trial</div>
+              <div style="font-size: 0.84rem; color: var(--slate-700); margin-top: 0.25rem;">Guaranteed doorstep delivery inside trusted 10-min grocery order.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items: center;">
+        <div class="card-light">
+          <h3 style="font-size: 1.25rem; color: var(--navy-900); margin-bottom: 0.5rem;">
+            How SamplePulse Bridges Both Worlds
+          </h3>
+          <p style="color: var(--slate-600); font-size: 0.96rem;">
+            Our predictive engine analyses cart contents in real time (e.g., <em>flour + cocoa + eggs = baking intent</em>) and dynamically triggers a targeted sample insertion prompt (e.g., <em>cake sprinkles sample</em>) to the packer scan gun. Brands get targeted physical trial, while Q-Commerce platforms earn a high-margin insertion fee per sample bag.
+          </p>
+        </div>
+
+        <div class="photo-frame" style="min-height: 220px;">
+          <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80"
+            alt="Fresh grocery bag doorstep unboxing experience"
+            onerror="this.src='https://placehold.co/800x400/0EA5E9/FFFFFF?text=Doorstep+Grocery+Unboxing+Trial'"
+          />
+          <div class="photo-caption">
+            <strong>100% Tactile Unboxing:</strong> Samples arrive inside the 10-minute delivery bag at peak household consumption intent.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 7: KEY INNOVATIONS & UNIQUENESS
+       ======================================================================== -->
+  <section id="slide-7" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Core Product Architecture</span>
+          <h2 class="slide-title">Key Innovations &amp; Uniqueness</h2>
+          <p class="slide-subtitle">
+            Three proprietary technology pillars engineered specifically for high-velocity dark store fulfillment and measurable D2C growth.
+          </p>
+        </div>
+        <span class="slide-number">07 / 15</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- Pillar 1 -->
+        <div class="card-dark">
+          <div class="icon-box icon-cyan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+              <path d="M12 12 2.1 9.1"></path>
+              <path d="M12 12l4.5 7.8"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.65rem;">
+            Predictive Cart Engine
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Moves beyond basic demographics to <strong>real-time contextual intent matching</strong> based on live basket recipe composition and household consumption signals.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="card-dark">
+          <div class="icon-box icon-mint">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.65rem;">
+            Zero-SLA Dark Store Tech
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Integrates directly into picker scan-guns (HHT) with pre-kitted micro-bins, <strong>adding 0 seconds</strong> to dark store packing time.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="card-dark">
+          <div class="icon-box icon-cyan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.65rem;">
+            Closed-Loop Attribution
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Unique QR codes on sample packs offer instant discounts, <strong>linking physical sampling directly to digital re-orders</strong> within a 30-day window.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 8: MARKET OPPORTUNITY (TAM / SAM / SOM)
+       ======================================================================== -->
+  <section id="slide-8" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Market Sizing &amp; Expansion</span>
+          <h2 class="slide-title">Market Opportunity (TAM / SAM / SOM)</h2>
+          <p class="slide-subtitle">
+            Capturing high-margin retail media and product trial budgets across India's fastest-growing Quick Commerce networks.
+          </p>
+        </div>
+        <span class="slide-number">08 / 15</span>
+      </div>
+
+      <div class="market-grid">
+        <!-- Concentric Visual Diagram -->
+        <div class="concentric-visual">
+          <div class="ring-tam">
+            <span style="font-size: 0.72rem; font-weight: 800; color: var(--cyan-600); letter-spacing: 0.08em;">TAM</span>
+            <strong style="font-size: 1.2rem; color: var(--navy-900);">₹45,000 Cr</strong>
+
+            <div class="ring-sam">
+              <span style="font-size: 0.72rem; font-weight: 800; color: var(--mint-600); letter-spacing: 0.08em;">SAM</span>
+              <strong style="font-size: 1.15rem; color: var(--navy-900);">₹6,500 Cr</strong>
+
+              <div class="ring-som">
+                <span style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em;">SOM (2-YR)</span>
+                <strong style="font-size: 1.25rem; font-weight: 800;">₹350 Cr</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Market Breakdown Cards -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="card-light" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;">
+              <span style="font-size: 0.78rem; font-weight: 800; color: var(--cyan-600); text-transform: uppercase;">Total Addressable Market (TAM)</span>
+              <span style="font-size: 1.65rem; font-weight: 800; color: var(--navy-900);">₹45,000 Cr</span>
+            </div>
+            <div style="font-weight: 700; color: var(--slate-800); margin-top: 0.25rem;">Q-Commerce &amp; D2C Ad/Sampling Spend</div>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+              Total marketing budgets of FMCG &amp; D2C brands spent on product trial &amp; digital retail media globally/India.
+            </p>
+            <div class="market-bar-track"><div class="market-bar-fill" style="width: 100%;"></div></div>
+          </div>
+
+          <div class="card-light" style="padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;">
+              <span style="font-size: 0.78rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase;">Serviceable Addressable Market (SAM)</span>
+              <span style="font-size: 1.65rem; font-weight: 800; color: var(--navy-900);">₹6,500 Cr</span>
+            </div>
+            <div style="font-weight: 700; color: var(--slate-800); margin-top: 0.25rem;">Dark Store Micro-Sampling Monetization</div>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+              Addressable ad spend across top 3 QC networks (Blinkit, Zepto, Swiggy Instamart) in Tier 1 &amp; 2 cities.
+            </p>
+            <div class="market-bar-track"><div class="market-bar-fill" style="width: 55%;"></div></div>
+          </div>
+
+          <div class="card-light" style="padding: 1.5rem; border-color: var(--mint-500);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;">
+              <span style="font-size: 0.78rem; font-weight: 800; color: var(--mint-600); text-transform: uppercase;">Serviceable Obtainable Market (SOM)</span>
+              <span style="font-size: 1.65rem; font-weight: 800; color: var(--mint-600);">₹350 Cr</span>
+            </div>
+            <div style="font-weight: 700; color: var(--slate-800); margin-top: 0.25rem;">SamplePulse 2-Year Capture Target</div>
+            <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.35rem;">
+              Initial 5% capture of micro-sampling insertions in Tier-1 dark store networks.
+            </p>
+            <div class="market-bar-track"><div class="market-bar-fill" style="width: 22%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 9: QUICK COMMERCE ECOSYSTEM VISUAL BANNER
+       ======================================================================== -->
+  <section id="slide-9" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Hyperlocal Distribution Rails</span>
+          <h2 class="slide-title">Quick Commerce: 10-Minute Delivery Infrastructure</h2>
+          <p class="slide-subtitle">
+            Piggybacking on existing dark-store dispatch routes eliminates standalone last-mile shipping costs for D2C brands.
+          </p>
+        </div>
+        <span class="slide-number">09 / 15</span>
+      </div>
+
+      <div class="ecosystem-banner">
+        <img
+          src="https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?auto=format&fit=crop&w=1400&q=80"
+          alt="Quick commerce scooter delivery rider in urban city"
+          onerror="this.src='https://placehold.co/1200x550/0F172A/38BDF8?text=Quick+Commerce+10-Minute+Hyperlocal+Delivery+Network'"
+        />
+        <div class="ecosystem-banner-overlay">
+          <span style="background: var(--amber-500); color: #050914; font-size: 0.75rem; font-weight: 800; padding: 0.32rem 0.8rem; border-radius: 999px; text-transform: uppercase;">
+            Zero Incremental Logistics Cost
+          </span>
+          <h3 style="font-size: clamp(1.45rem, 2.8vw, 2.15rem); color: #FFFFFF; margin-top: 0.75rem;">
+            From Digital Cart Checkout to Kitchen Counter in Under 10 Minutes
+          </h3>
+
+          <div class="route-steps">
+            <div class="route-step">
+              <div style="color: var(--cyan-400); font-weight: 800; font-size: 0.78rem;">STEP 01</div>
+              <div style="color: #FFFFFF; font-weight: 700; margin-top: 0.2rem;">Cart Intent Scan</div>
+              <div style="color: #94A3B8; font-size: 0.82rem; margin-top: 0.25rem;">API matches basket items in &lt;40ms at checkout.</div>
+            </div>
+            <div class="route-step">
+              <div style="color: var(--mint-400); font-weight: 800; font-size: 0.78rem;">STEP 02</div>
+              <div style="color: #FFFFFF; font-weight: 700; margin-top: 0.2rem;">Co-Located Micro-Bin</div>
+              <div style="color: #94A3B8; font-size: 0.82rem; margin-top: 0.25rem;">Picker drops pre-kitted sample into order bag.</div>
+            </div>
+            <div class="route-step">
+              <div style="color: var(--cyan-400); font-weight: 800; font-size: 0.78rem;">STEP 03</div>
+              <div style="color: #FFFFFF; font-weight: 700; margin-top: 0.2rem;">10-Min Last Mile</div>
+              <div style="color: #94A3B8; font-size: 0.82rem; margin-top: 0.25rem;">Rides free on existing hyperlocal delivery fleet.</div>
+            </div>
+            <div class="route-step">
+              <div style="color: var(--mint-400); font-weight: 800; font-size: 0.78rem;">STEP 04</div>
+              <div style="color: #FFFFFF; font-weight: 700; margin-top: 0.2rem;">QR Re-Order Loop</div>
+              <div style="color: #94A3B8; font-size: 0.82rem; margin-top: 0.25rem;">Consumer scans sachet QR for instant full-SKU order.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 10: EXISTING ALTERNATIVES & COMPETITORS (COMPARISON MATRIX)
+       ======================================================================== -->
+  <section id="slide-10" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Competitive Landscape</span>
+          <h2 class="slide-title">Existing Alternatives &amp; Competitors</h2>
+          <p class="slide-subtitle">
+            How SamplePulse outperforms traditional digital ads, generic blanket inserts, and offline mall sampling across every metric.
+          </p>
+        </div>
+        <span class="slide-number">10 / 15</span>
+      </div>
+
+      <div class="matrix-wrapper">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Alternative</th>
+              <th>Targeting Precision</th>
+              <th>Cost per Trial</th>
+              <th>Operational Friction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Digital Ads (Meta/Google)</strong></td>
+              <td><span class="badge-warn">Low-Medium (Interest based)</span></td>
+              <td><span class="badge-bad">High (CAC ₹250+)</span></td>
+              <td>High ad fatigue, low physical conversion</td>
+            </tr>
+            <tr>
+              <td><strong>Native Q-Commerce Sampling</strong></td>
+              <td><span class="badge-bad">Low (Generic blanket insertion)</span></td>
+              <td><span class="badge-bad">High (Expensive fixed fee)</span></td>
+              <td>High dark store picking slowdowns</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Mall/Supermarket Sampling</strong></td>
+              <td><span class="badge-bad">Very Low (Random footfall)</span></td>
+              <td><span class="badge-bad">Very High (Staffing + Setup)</span></td>
+              <td>No digital re-order tracking</td>
+            </tr>
+            <tr class="winner-row">
+              <td>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                  <span>SamplePulse Platform</span>
+                </div>
+              </td>
+              <td><span class="badge-win">High (Predictive Cart Intent)</span></td>
+              <td><span class="badge-win">Low (₹15–25 per sample)</span></td>
+              <td><span style="color: #047857;">Zero (WMS API Integrated)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 11: WHY OUR SOLUTION IS BETTER
+       ======================================================================== -->
+  <section id="slide-11" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Strategic Differentiation</span>
+          <h2 class="slide-title">Why Our Solution is Better</h2>
+          <p class="slide-subtitle">
+            Engineered around behavioral intent, dark store speed SLAs, and accessible self-serve pricing for emerging brands.
+          </p>
+        </div>
+        <span class="slide-number">11 / 15</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-dark">
+          <div class="icon-box icon-cyan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.7rem;">
+            Higher Conversion at Peak Intent
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Delivering physical product samples directly when consumer mindset is primed (e.g., cooking, cleaning) increases conversion rates by <strong>up to 4x</strong> over static digital impressions.
+          </p>
+        </div>
+
+        <div class="card-dark">
+          <div class="icon-box icon-mint">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.7rem;">
+            Zero Operational Lag for Dark Stores
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Standard sampling slows packer SLAs. SamplePulse pre-kits samples or utilizes automated picker-screen barcode triggers to maintain <strong>60-second packing targets</strong>.
+          </p>
+        </div>
+
+        <div class="card-dark">
+          <div class="icon-box icon-cyan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.7rem;">
+            Democratized Access for Early-Stage D2C
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.95rem;">
+            Unlike premium native ad packages costing lakhs upfront, SamplePulse offers a <strong>performance-based pay-per-sample model</strong> tailored for small startups.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 12: DEFENSIBILITY & MOAT
+       ======================================================================== -->
+  <section id="slide-12" class="slide slide-light">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Defensibility &amp; Ecosystem Moat</span>
+          <h2 class="slide-title">Why Q-Commerce Platforms Can't Build SamplePulse On Their Own</h2>
+          <p class="slide-subtitle">
+            Structural operational priorities and multi-platform network effects make a dedicated B2B middleware partner indispensable.
+          </p>
+        </div>
+        <span class="slide-number">12 / 15</span>
+      </div>
+
+      <div class="split-visual-grid">
+        <div class="photo-frame">
+          <img
+            src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=900&q=80"
+            alt="High-speed dark store inventory operations"
+            onerror="this.src='https://placehold.co/800x700/0F172A/34D399?text=10-Minute+TAT+Non-Negotiable+SLA'"
+          />
+          <div class="photo-caption">
+            <strong>10-Minute Delivery Discipline:</strong> Q-Commerce engineering teams focus 100% on fulfillment speed, not B2B D2C brand agency workflows.
+          </div>
+        </div>
+
+        <div class="moat-list">
+          <div class="moat-item" style="background: #FFFFFF; border-color: var(--slate-200); border-left-color: var(--mint-500); box-shadow: var(--shadow-card);">
+            <div style="font-weight: 800; color: var(--mint-600); font-size: 1.1rem;">01</div>
+            <p style="color: var(--slate-800); font-size: 0.96rem;">
+              Q-Commerce platforms thrive on 10-min delivery; adding an unoptimized sample insertion system can increase the turnaround time (TAT), and for Q-Commerce, <strong>TAT is non-negotiable</strong>.
+            </p>
+          </div>
+
+          <div class="moat-item" style="background: #FFFFFF; border-color: var(--slate-200); border-left-color: var(--cyan-500); box-shadow: var(--shadow-card);">
+            <div style="font-weight: 800; color: var(--cyan-600); font-size: 1.1rem;">02</div>
+            <p style="color: var(--slate-800); font-size: 0.96rem;">
+              Emerging F&amp;B brands require <strong>deep customer feedback and conversion tracking</strong>, which Q-Commerce platforms are not built to deliver.
+            </p>
+          </div>
+
+          <div class="moat-item" style="background: #FFFFFF; border-color: var(--slate-200); border-left-color: var(--mint-500); box-shadow: var(--shadow-card);">
+            <div style="font-weight: 800; color: var(--mint-600); font-size: 1.1rem;">03</div>
+            <p style="color: var(--slate-800); font-size: 0.96rem;">
+              Brands want a <strong>single partner</strong> to run campaigns across different Q-Commerce platforms, as they want to target different customer bases of different platforms.
+            </p>
+          </div>
+
+          <div class="moat-item" style="background: #FFFFFF; border-color: var(--slate-200); border-left-color: var(--cyan-500); box-shadow: var(--shadow-card);">
+            <div style="font-weight: 800; color: var(--cyan-600); font-size: 1.1rem;">04</div>
+            <p style="color: var(--slate-800); font-size: 0.96rem;">
+              Acquiring hundreds of D2C F&amp;B brands requires a <strong>specialized B2B sales and account management team</strong> that Q-Commerce platforms won't want to maintain.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 13: REVENUE GENERATION MODEL
+       ======================================================================== -->
+  <section id="slide-13" class="slide slide-dark">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">Monetization &amp; Unit Economics</span>
+          <h2 class="slide-title">Revenue Generation Model</h2>
+          <p class="slide-subtitle">
+            Dual B2B revenue streams combining transactional per-sample insertion fees with recurring SaaS analytics subscriptions.
+          </p>
+        </div>
+        <span class="slide-number">13 / 15</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Card: B2B Pricing + SaaS -->
+        <div class="card-dark">
+          <div class="icon-box icon-cyan">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.4rem; color: #FFFFFF; margin-bottom: 1rem;">
+            Pay-Per-Sample Insertion Fee &amp; SaaS
+          </h3>
+
+          <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 14px; padding: 1.15rem; margin-bottom: 1rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan-400); text-transform: uppercase;">B2B Pricing</div>
+            <div style="font-size: 1.55rem; font-weight: 800; color: #FFFFFF; margin: 0.2rem 0;">₹15 – ₹30 <span style="font-size: 0.95rem; font-weight: 500; color: #94A3B8;">/ sample insertion</span></div>
+            <p style="font-size: 0.9rem; color: #CBD5E1;">
+              Tiered based on targeting specificity (e.g., category-level vs. exact recipe-level intent).
+            </p>
+          </div>
+
+          <div style="background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 14px; padding: 1.15rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; color: var(--mint-400); text-transform: uppercase;">Brand Analytics Dashboard</div>
+            <div style="font-size: 1.55rem; font-weight: 800; color: #FFFFFF; margin: 0.2rem 0;">₹10,000 / mo <span style="font-size: 0.95rem; font-weight: 500; color: #94A3B8;">SaaS Subscription</span></div>
+            <p style="font-size: 0.9rem; color: #CBD5E1;">
+              Monthly subscription tiers for brands to access live cohort attribution metrics and conversion data.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Card: Revenue Sharing with Q-Commerce -->
+        <div class="card-dark">
+          <div class="icon-box icon-mint">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <polyline points="17 11 19 13 23 9"></polyline>
+            </svg>
+          </div>
+          <h3 style="font-size: 1.4rem; color: #FFFFFF; margin-bottom: 0.65rem;">
+            Revenue Sharing with Q-Commerce
+          </h3>
+          <p style="color: #94A3B8; font-size: 0.94rem;">
+            Aligned incentive structure turning every sample insertion into pure incremental margin for dark store operators.
+          </p>
+
+          <!-- Visual Split Bar -->
+          <div class="rev-split-bar" role="img" aria-label="60 to 70 percent Q-Commerce partner payout, 30 to 40 percent SamplePulse take rate">
+            <div class="rev-partner">60–70% Partner Pay-out</div>
+            <div class="rev-samplepulse">30–40% Take-Rate</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.25rem;">
+            <div style="background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--cyan-400);">
+              <strong style="color: #FFFFFF;">Partner Pay-out (60–70%):</strong>
+              <span style="color: #CBD5E1; font-size: 0.92rem;"> Shared directly with Zepto/Blinkit as net revenue margin for dark store fulfillment.</span>
+            </div>
+            <div style="background: rgba(255,255,255,0.04); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--mint-400);">
+              <strong style="color: #FFFFFF;">SamplePulse Margin (30–40%):</strong>
+              <span style="color: #CBD5E1; font-size: 0.92rem;"> Retained take-rate for algorithmic matching, WMS software integration, and digital attribution tracking.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 14: LEAN BUSINESS CANVAS
+       ======================================================================== -->
+  <section id="slide-14" class="slide slide-dark" style="background-color: var(--navy-950);">
+    <div class="container">
+      <div class="slide-header">
+        <div>
+          <span class="slide-kicker">One-Page Venture Blueprint</span>
+          <h2 class="slide-title">Lean Business Canvas</h2>
+          <p class="slide-subtitle">
+            Complete 6-pillar operational summary of SamplePulse's value creation, distribution moat, and monetization architecture.
+          </p>
+        </div>
+        <span class="slide-number">14 / 15</span>
+      </div>
+
+      <div class="canvas-grid">
+        <!-- 1. PROBLEM -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            Problem
+          </h4>
+          <ul>
+            <li>Rising digital CAC for D2C brands</li>
+            <li>Low dark store contribution margins (3–5%)</li>
+            <li>Low AOV for Q-Commerce platforms and fewer auxiliary revenue streams</li>
+          </ul>
+        </div>
+
+        <!-- 2. SOLUTION -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Solution
+          </h4>
+          <ul>
+            <li>Zero-friction in-bag sample dispatch</li>
+            <li>Real-time basket intent engine</li>
+            <li>Closed-loop 30-day app re-order attribution</li>
+          </ul>
+        </div>
+
+        <!-- 3. UNIQUE VALUE PROP -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Unique Value Prop
+          </h4>
+          <ul>
+            <li>100% unboxing tactile trial</li>
+            <li>Contextual intent basket matching</li>
+            <li>High-margin auxiliary revenue for Q-Commerce</li>
+          </ul>
+        </div>
+
+        <!-- 4. UNFAIR ADVANTAGE -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            Unfair Advantage
+          </h4>
+          <ul>
+            <li>Proprietary dark-store HHT route-picker integration</li>
+            <li>Zero-SLA friction micro-bin co-location workflow</li>
+          </ul>
+        </div>
+
+        <!-- 5. CUSTOMER SEGMENTS -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Customer Segments
+          </h4>
+          <ul>
+            <li>D2C FMCG / F&amp;B Brand Growth Teams</li>
+            <li>Q-Commerce Dark Store Operations Teams</li>
+          </ul>
+        </div>
+
+        <!-- 6. REVENUE STREAMS -->
+        <div class="canvas-pillar">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Revenue Streams
+          </h4>
+          <ul>
+            <li>₹10–15+ per-sample insertion fee (up to ₹30 for recipe-level targeting)</li>
+            <li>Monthly SaaS dashboard analytics subscription (₹10,000/mo)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SLIDE 15: CLOSING VISION SLIDE
+       ======================================================================== -->
+  <section id="slide-15" class="slide slide-dark">
+    <div class="container">
+      <div class="closing-box">
+        <span class="slide-kicker" style="margin-bottom: 1.25rem;">
+          Slide 15 / 15 &bull; The Future of Hyperlocal Product Discovery
+        </span>
+
+        <h2 style="font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; color: #FFFFFF; line-height: 1.1; margin-bottom: 1.25rem;">
+          Sample<span class="text-gradient">Pulse</span>
+        </h2>
+
+        <p style="font-size: clamp(1.15rem, 2.2vw, 1.55rem); color: #E2E8F0; font-weight: 600; max-width: 680px; margin: 0 auto 2.25rem;">
+          Unlocking High-Margin Monetisation for Q-Commerce &amp; Low-CAC Growth for D2C Startups.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+          <a href="#slide-1" class="btn-primary">
+            &uarr; Back to Top of Deck
+          </a>
+          <a href="#slide-14" class="btn-secondary">
+            Review Lean Business Canvas
+          </a>
+        </div>
+
+        <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; color: #94A3B8;">
+          Web Development Assignment &bull; Built 100% with Semantic HTML5 &amp; Pure CSS3 (Zero JavaScript)
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
